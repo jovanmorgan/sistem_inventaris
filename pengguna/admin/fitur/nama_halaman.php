@@ -6,38 +6,22 @@ $current_page = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ".php
 switch ($current_page) {
     case 'dashboard':
         $page_title = 'Dashboard';
+        $icon = 'ni ni-tv-2';
         break;
-    case 'anggota_keluarga':
-        $page_title = 'Anggota Keluarga';
-        break;
-    case 'kkm':
-        $page_title = 'Keluarga Kurang Mampu';
-        break;
-    case 'kepala_keluarga':
-        $page_title = 'Kepala Keluarga';
-        break;
-    case 'permohonan_bantuan':
-        $page_title = 'Permohonan Bantuan';
-        break;
-    case 'pimpinan':
-        $page_title = 'Pimpinan';
-        break;
-    case 'rt':
-        $page_title = 'Rukun Warga';
-        break;
-    case 'validasi_kkm':
-        $page_title = 'Validasi Keluarga Kurang Mampu';
-        break;
-    case 'kontak':
-        $page_title = 'Kontak';
+    case 'petugas':
+        $page_title = 'Petugas';
+        $icon = 'ni ni-user-tie';
         break;
     case 'profile':
         $page_title = 'Profile Saya';
+        $icon = 'ni ni-single-02';
         break;
     case 'log_out':
         $page_title = 'Log Out';
+        $icon = 'ni ni-single-copy-04';
         break;
     default:
-        $page_title = 'Admin Gereja ';
+        $page_title = 'Admin Dashboard';
+        $icon = 'ni ni-tv-2';
         break;
 }

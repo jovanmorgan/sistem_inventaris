@@ -5,19 +5,15 @@ function checkpenggunahType($username)
 {
     global $koneksi;
     $query_admin = "SELECT * FROM admin WHERE username = '$username'";
-    $query_rt = "SELECT * FROM rt WHERE username = '$username'";
-    $query_pimpinan = "SELECT * FROM pimpinan WHERE username = '$username'";
+    $query_petugas = "SELECT * FROM petugas WHERE username = '$username'";
 
     $result_admin = mysqli_query($koneksi, $query_admin);
-    $result_rt = mysqli_query($koneksi, $query_rt);
-    $result_pimpinan = mysqli_query($koneksi, $query_pimpinan);
+    $result_petugas = mysqli_query($koneksi, $query_petugas);
 
     if (mysqli_num_rows($result_admin) > 0) {
         return "admin";
-    } elseif (mysqli_num_rows($result_rt) > 0) {
-        return "rt";
-    } elseif (mysqli_num_rows($result_pimpinan) > 0) {
-        return "pimpinan";
+    } elseif (mysqli_num_rows($result_petugas) > 0) {
+        return "petugas";
     } else {
         return "not_found";
     }
@@ -62,12 +58,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['username']) && isset($
                     case "admin":
                         $_SESSION['id_admin'] = $row['id_admin'];
                         break;
-                    case "rt":
-                        $_SESSION['id_rt'] = $row['id_rt'];
-                        $id_rt = $row['id_rt'];
-                        break;
-                    case "pimpinan":
-                        $_SESSION['id_pimpinan'] = $row['id_pimpinan'];
+                    case "petugas":
+                        $_SESSION['id_petugas'] = $row['id_petugas'];
                         break;
                     default:
                         break;
@@ -78,11 +70,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['username']) && isset($
                     case "admin":
                         echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/admin/";
                         break;
-                    case "rt":
-                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/rt/";
-                        break;
-                    case "pimpinan":
-                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/pimpinan/";
+                    case "petugas":
+                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/petugas/";
                         break;
                     default:
                         echo "success:" . $username . ":" . $penggunahType . ":" . "../berlangganan/login";

@@ -1,5 +1,93 @@
-<!-- JavaScript -->
+<!--   Core JS Files   -->
+<script src="../../assets/js/core/popper.min.js"></script>
+<script src="../../assets/js/core/bootstrap.min.js"></script>
+<script src="../../assets/js/plugins/perfect-scrollbar.min.js"></script>
+<script src="../../assets/js/plugins/smooth-scrollbar.min.js"></script>
+<script src="../../assets/js/plugins/chartjs.min.js"></script>
 <script>
+var win = navigator.platform.indexOf('Win') > -1;
+if (win && document.querySelector('#sidenav-scrollbar')) {
+    var options = {
+        damping: '0.5'
+    }
+    Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+}
+</script>
+<!-- Github buttons -->
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+<!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+<script src="../../assets/js/argon-dashboard.min.js?v=2.0.4"></script><!-- JavaScript -->
+<script>
+function previewEditImage(event) {
+    let input = event.target;
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let img = new Image();
+        img.src = e.target.result;
+
+        img.onload = function() {
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext("2d");
+
+            // Menentukan ukuran crop (ambil bagian tengah)
+            let size = Math.min(img.width, img.height);
+            let startX = (img.width - size) / 2;
+            let startY = (img.height - size) / 2;
+
+            // Atur ukuran canvas agar sesuai dengan ukuran tampilan
+            canvas.width = 150;
+            canvas.height = 150;
+
+            // Crop bagian tengah dengan rasio 1:1
+            ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
+
+            // Set hasil cropping ke dalam preview
+            let preview = document.getElementById("edit_preview");
+            preview.src = canvas.toDataURL("image/png");
+            preview.style.display = "block";
+        };
+    };
+
+    reader.readAsDataURL(input.files[0]);
+}
+
+function previewImage(event) {
+    let input = event.target;
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let img = new Image();
+        img.src = e.target.result;
+
+        img.onload = function() {
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext("2d");
+
+            // Menentukan ukuran crop (ambil bagian tengah)
+            let size = Math.min(img.width, img.height);
+            let startX = (img.width - size) / 2;
+            let startY = (img.height - size) / 2;
+
+            // Atur ukuran canvas agar sesuai dengan ukuran tampilan
+            canvas.width = 150;
+            canvas.height = 150;
+
+            // Crop bagian tengah dengan rasio 1:1
+            ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
+
+            // Set hasil cropping ke dalam preview
+            let preview = document.getElementById("preview");
+            preview.src = canvas.toDataURL("image/png");
+            preview.style.display = "block";
+        };
+    };
+
+    reader.readAsDataURL(input.files[0]);
+}
+
+
+
 // Inisialisasi tooltip Bootstrap
 const tooltipTriggerList = document.querySelectorAll(
     '[data-bs-toggle="tooltip"]');
@@ -50,7 +138,6 @@ if (win && document.querySelector('#sidenav-scrollbar')) {
 <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 <script src="../../assets/js/argon-dashboard.min.js?v=2.0.4"></script>
 <script src="../../assets/js/sweetalert2.all.min.js"></script>
-
 <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -61,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var formData = new FormData(form);
 
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', 'proses/<?= $page_title_proses ?>/tambah.php', true);
+        xhr.open('POST', 'proses/<?= $current_page ?>/tambah.php', true);
         xhr.onload = function() {
             if (xhr.status === 200) {
                 var response = xhr.responseText.trim();
@@ -70,7 +157,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (response === 'success') {
                     form.reset();
                     document.getElementById('closeTambahModal').click();
-                    loadTable(); // reload table data
 
                     Swal.fire({
                         title: "Berhasil!",
@@ -78,6 +164,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         icon: "success",
                         timer: 1200, // 1,2 detik
                         showConfirmButton: false, // Tidak menampilkan tombol OK
+                    }).then(function() {
+                        window.location.reload();
                     });
                 } else if (response === 'data_diperbarui') {
                     form.reset();
@@ -131,6 +219,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     Swal.fire({
                         title: "Error",
                         text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nama_kelas_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama Kelas Yang anda masukan sudah ada!",
                         icon: "info",
                         timer: 4000, // 2 detik
                         showConfirmButton: false,
@@ -206,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var formData = new FormData(form);
 
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', 'proses/<?= $page_title_proses ?>/edit.php', true);
+        xhr.open('POST', 'proses/<?= $current_page ?>/edit.php', true);
         xhr.onload = function() {
 
             if (xhr.status === 200) {
@@ -216,7 +312,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (response === 'success') {
                     form.reset();
                     document.getElementById('closeEditModal').click();
-                    loadTable(); // reload table data
 
                     Swal.fire({
                         title: "Berhasil!",
@@ -224,6 +319,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         icon: "success",
                         timer: 1200, // 1,2 detik
                         showConfirmButton: false, // Tidak menampilkan tombol OK
+                    }).then(function() {
+                        window.location.reload();
                     });
                 } else if (response === 'data_sudah_ada') {
                     Swal.fire({
@@ -253,6 +350,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     Swal.fire({
                         title: "Error",
                         text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nama_kelas_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama Kelas Yang anda masukan sudah ada!",
                         icon: "info",
                         timer: 4000, // 2 detik
                         showConfirmButton: false,
@@ -328,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var formData = new FormData(form);
 
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', 'proses/<?= $page_title_proses ?>/validasi.php', true);
+        xhr.open('POST', 'proses/<?= $current_page ?>/validasi.php', true);
         xhr.onload = function() {
 
             if (xhr.status === 200) {
@@ -448,20 +553,21 @@ function hapus(id) {
             // Jika pengguna mengonfirmasi untuk menghapus
             var xhr = new XMLHttpRequest();
 
-            xhr.open('POST', 'proses/<?= $page_title_proses ?>/hapus.php', true);
+            xhr.open('POST', 'proses/<?= $current_page ?>/hapus.php', true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.onload = function() {
 
                 if (xhr.status === 200) {
                     var response = xhr.responseText.trim();
                     if (response === 'success') {
-                        loadTable();
                         Swal.fire({
                             title: 'Sukses!',
                             text: 'Data berhasil dihapus.',
                             icon: 'success',
                             timer: 1200, // 1,2 detik
                             showConfirmButton: false // Menghilangkan tombol OK
+                        }).then(function() {
+                            window.location.reload();
                         });
                     } else if (response === 'error') {
                         Swal.fire({
@@ -516,7 +622,7 @@ function loadTable() {
     };
 
     // Send request with current page and search query
-    xhrTable.open('GET', 'proses/<?= $page_title_proses ?>/load_data.php?page=' + currentPage + '&search=' +
+    xhrTable.open('GET', 'proses/<?= $current_page ?>/load_data.php?page=' + currentPage + '&search=' +
         encodeURIComponent(
             searchQuery), true);
     xhrTable.send();

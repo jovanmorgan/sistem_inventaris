@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$db = "desa_noelbaki";
+$db = "sistem_inventaris";
 
 $koneksi = mysqli_connect($host, $user, $pass, $db);
 
